@@ -1,3 +1,0 @@
-# GSA provenance summary
-
-This standalone archive is a mathematics-specific adaptation of earlier collaborative Gaussian research and later GSA software packages. It distinguishes original teaching demonstrations, historical proposed derivations, source-reported diagnostics, new AI-assisted implementations and unverified human contributions. Unrelated original repository identities are not included in this distribution, but original author permissions and recognition remain mandatory. Consult `../ARCHIVE_INDEX.md`, `../HANDOVER_COMPLETENESS.md`, and `../research/CONTRIBUTION_AND_ASSISTANCE_RECORD.md`.

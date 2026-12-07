@@ -1,0 +1,3 @@
+GSA consolidated research package
+Package version: 2026-12-08.4
+Status: consolidated working package with candidate license texts; no operative license; not a scientific release or Git commit.
