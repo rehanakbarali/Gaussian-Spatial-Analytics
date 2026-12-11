@@ -1,60 +1,62 @@
-# Apply the GSA README documentation patch
+# Apply outreach-alignment documentation patch
 
-## Scope and protected state
-
+## Exact base and scope
 - Repository: `rehanakbarali/Gaussian-Spatial-Analytics`
-- Exact base commit: `ff73162154ca2599fa33b9278248e8e97e545181` (PR #2 head at preparation time)
-- Suggested branch: `docs/readme-documentation-2026-12-12`
-- This patch is separate from PR #2. Do not amend, rebase, merge, or otherwise modify PR #2.
-- Do not push to `main`. Open a separate draft PR targeting `main` only after review.
+- Exact base `main` commit at audit: `31bae0139cec4a2c072c8f4502df3871b3fe773a`
+- Suggested branch: `docs/outreach-research-alignment-2026-12-12`
+- Keep PR #1 and PR #2 unchanged; both are diverged from current main and must not be merged as-is.
+- Public GitHub connector used for this audit is read-only. Rehan must create/push the branch and PR.
 
-## Files in this patch
+## Files
+- `README.md` — replacement landing page aligned to the outreach's finite-plane Gaussian-geometric research.
+- `docs/RESEARCH_CHARTER.md` — revised primary research questions; preserves the three existing demonstrations as supporting work.
+- `docs/RESEARCH_OVERVIEW.md`
+- `docs/GEOMETRIC_MODEL.md`
+- `docs/IDENTIFIABILITY_AND_LIMITATIONS.md`
+- `docs/EXPERIMENT_PLAN.md`
+- `docs/CLAIM_EVIDENCE_MATRIX.md`
+- `research/ACTIVITY_LOG_APPEND_2026-12-12.md`
+- `research/FINDINGS_LOG_APPEND_2026-12-12.md`
+- `REVIEW_NOTES.md`
 
-1. `README.md` — replacement project README.
-2. `research/ACTIVITY_LOG_APPEND_2026-12-12.md` — proposed append-only activity entry.
-3. `research/FINDINGS_LOG_APPEND_2026-12-12.md` — proposed findings and verification-boundary entry.
-4. `APPLY_INSTRUCTIONS.md` — this file.
-
-## Apply procedure
-
-1. Fetch the repository and check out the exact base commit above.
-2. Create the suggested documentation branch from that exact commit.
-3. Inspect `README.md` against the current files. If any source file has changed since the base, recheck the affected README statements and commands.
-4. Append the contents of `research/ACTIVITY_LOG_APPEND_2026-12-12.md` to `research/ACTIVITY_LOG.md`; do not replace or rewrite prior entries.
-5. Append the contents of `research/FINDINGS_LOG_APPEND_2026-12-12.md` to `research/FINDINGS_LOG.md`; do not replace or rewrite prior findings.
-6. Stage the README and both canonical log files.
-7. Rebuild `SHA256_MANIFEST.json` from the Git index so it covers every tracked file except itself. From the repository root, run:
+## Apply and review
+1. Fetch and verify `main` at the exact base above. If it moved, stop and re-audit the changed files before applying.
+2. Create the suggested branch from that exact commit.
+3. Review all equations and code descriptions against the exact source. The public forward map is explicitly described in `docs/GEOMETRIC_MODEL.md`; do not imply that an inverse solver exists.
+4. Replace the README and research charter with the supplied versions.
+5. Add the five new research documents.
+6. Append both log fragments to their canonical logs. Do not rewrite prior entries.
+7. Regenerate `SHA256_MANIFEST.json` from the complete staged Git index. Do not copy any historical manifest hash. Example:
 
 ```bash
 python - <<'PY'
-import hashlib
-import json
-import subprocess
+import hashlib, json, subprocess
 from pathlib import Path
-
 paths = subprocess.check_output(
     ["git", "ls-files", "--cached", "-z"]
 ).decode("utf-8").split("\0")
-files = {}
-for name in sorted(p for p in paths if p and p != "SHA256_MANIFEST.json"):
-    files[name] = hashlib.sha256(Path(name).read_bytes()).hexdigest()
-manifest = {"algorithm": "SHA-256", "files": files}
+files = {
+    name: hashlib.sha256(Path(name).read_bytes()).hexdigest()
+    for name in sorted(p for p in paths if p and p != "SHA256_MANIFEST.json")
+}
 Path("SHA256_MANIFEST.json").write_text(
-    json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
+    json.dumps({"algorithm": "SHA-256", "files": files}, indent=2) + "\n",
     encoding="utf-8",
 )
 PY
 git add SHA256_MANIFEST.json
 ```
 
-8. Verify manifest completeness against `git ls-files --cached`, confirm no stale or missing paths, and independently recompute every digest from the staged file bytes.
-9. Inspect `git diff --cached --check` and the complete staged diff. Confirm only the README, canonical logs, and manifest are changed.
-10. Run `python -m unittest discover -s tests -v` from the repository root. Record the actual environment and result; do not copy forward a historical test result as if it were rerun.
-11. Commit on this branch and open a separate draft PR. Do not merge without explicit authorization.
+8. Verify the manifest has exactly one entry for every staged tracked file except itself; recompute every digest from staged bytes; confirm no missing or stale paths.
+9. Run `git diff --cached --check` and inspect the complete diff.
+10. Run the full existing unit suite. Record actual output, environment and limitations. Do not claim the test run in advance.
+11. Open a separate draft PR against current `main`. Do not merge without explicit human review and authorization.
 
-## Review cautions
-
-- Keep Task 2 OPEN and Revision 3 unadopted unless the repository's authorized decision process changes them.
-- Do not infer Rehan's authorship or understanding from this README or the existence of code. Rehan must personally confirm and document his contributions.
-- Do not describe the package as a validated ADAS component, cryptographic system, or production security library.
-- The historical negative result for the fixed-bandwidth Gaussian smoother must remain visible and qualified to its tested synthetic setup.
+## Non-negotiable claim boundaries
+- The public sampler is a candidate forward model, not an inverse reconstruction system.
+- Do not claim identifiability, sample complexity, reconstruction advantage, general performance or application improvement without evidence.
+- The 5,000-case result is a narrow private R-141 record, not a public GSA experiment, and is not independently replayable from the current private main tree.
+- Do not assert source equivalence between public GSA and private USGF/GGC.
+- Do not add private cryptographic specifications, entropy claims, key-generation details or security claims to the public repository.
+- Preserve negative/mixed results and AI-assistance / contribution limitations.
+- Keep academic outreach ON HOLD; no blanket corrective emails.
