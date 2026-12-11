@@ -1,100 +1,77 @@
 # Gaussian Spatial Analytics (GSA)
 
-**Status:** Research and teaching codebase; synthetic demonstrations; not a validated scientific release.
+**Research status:** exploratory Gaussian-geometric mathematics and forward-model implementation, with supplementary synthetic demonstrations. Reconstruction advantage, independent validation and application performance have not been established.
 
-Gaussian Spatial Analytics (GSA) is a small Python research codebase for exploring selected mathematical and computational methods involving multivariate Gaussian distributions, covariance, spatial kernels, anomaly scoring, and statistical estimation.
+## Research direction
 
-The repository currently contains a three-dimensional Gaussian mathematics module, geometry utilities, three seeded synthetic experiment demonstrations, and a small unit-test suite. The methods implemented are established statistical techniques. The repository does **not** claim a novel Gaussian theory, general performance improvement, real-world deployment validation, or cryptographic security.
+Gaussian Spatial Analytics investigates how a three-dimensional Gaussian model can be represented and sampled under finite planar geometric observations, and what can or cannot be inferred about model parameters from those observations.
 
-## Research questions
+The current public code includes:
+- a trivariate Gaussian model with positive-definite covariance;
+- an orthonormal frame for an oriented plane;
+- Rodrigues rotation about the plane normal;
+- finite planar grid-cell construction;
+- a candidate forward sampler that evaluates an amplitude-scaled 3D Gaussian density at finite plane-cell centres.
 
-The current research charter identifies three questions:
+The central research questions are:
 
-1. How do correlation and covariance estimation affect anomaly scores?
-2. Under what assumptions does inverse-variance weighting improve a measurement estimate?
-3. How do sampling layouts and bandwidth change Gaussian-kernel spatial interpolation error?
+1. What is the exact forward map from a global Gaussian profile and finite plane geometry to observed plane samples?
+2. Which model parameters are identifiable from a finite collection of planar observations, and which parameter configurations are observationally equivalent?
+3. How do plane orientation, sampling density, noise, parameter symmetries and numerical conditioning affect parameter estimation and reconstruction?
+4. Can a geometry-aware estimator retain valid solutions while reducing the candidate set or improving accuracy against conventional baselines? This remains a proposed research question, not a demonstrated advantage.
 
-These are research questions, not conclusions. Results must be evaluated against explicit baselines, assumptions, repeated trials, and held-out data before broader claims are made.
+## What is implemented
 
-## What is in the repository?
+| Component | Public implementation | Evidence boundary |
+|---|---|---|
+| Trivariate Gaussian density and Mahalanobis quadratic form | `gsa/gaussian.py` | Conventional established Gaussian mathematics |
+| Plane frame | `gsa/geometry.py:plane_frame` | Implements the documented inclination/azimuth convention |
+| Rodrigues rotation | `gsa/geometry.py:rodrigues` | Standard active rotation about a finite nonzero axis |
+| Finite plane grid | `gsa/geometry.py:plane_cell_centers` | Constructs cell centres on an oriented plane |
+| Gaussian density sampled on a finite plane | `gsa/geometry.py:global_gaussian_plane_sample` | Candidate forward model; not an inverse solver and not asserted to be source-equivalent to private USGF/GGC |
+| Offline visualization | `examples/finite_plane_sample.py` | Illustrative synthetic visualization |
 
-| Area | Contents |
-|---|---|
-| `gsa/` | Gaussian distribution, Mahalanobis distance, geometry, and estimation utilities |
-| `experiments/gsa_01_anomaly_detection/` | Standardized Euclidean and Mahalanobis anomaly-score comparison |
-| `experiments/gsa_02_sensor_fusion/` | Inverse-variance fusion under independent-error and sensor-bias scenarios |
-| `experiments/gsa_03_spatial_estimation/` | Nearest-neighbour, inverse-distance, and Gaussian-kernel spatial estimation |
-| `examples/` | Small geometry and Gaussian visualization examples |
-| `tests/` | Unit tests for selected Gaussian and geometry behavior |
-| `docs/` | Research charter, mathematical definitions, technical reference, provenance, and licensing notes |
-| `research/` | Append-only activity and findings records, plus research templates |
-| `results/` | Reserved for reproducible experiment outputs and their metadata |
+The exact public forward mapping and coordinate conventions are documented in [`docs/GEOMETRIC_MODEL.md`](docs/GEOMETRIC_MODEL.md).
 
-## Mathematical foundation
+## Research status: what is and is not established
 
-The three-dimensional Gaussian implementation uses a mean vector \(\mu \in \mathbb{R}^3\) and a symmetric positive-definite covariance matrix \(\Sigma \in \mathbb{R}^{3\times3}\).
+**Implemented:** the public forward-sampling components listed above.
 
-The squared Mahalanobis distance is
+**Unit-tested:** selected frame orthonormality, rotation orthogonality, grid shape, finite positive sample values, amplitude scaling, covariance rejection and an isotropic rotation case. These tests do not test parameter recovery or identifiability.
 
-\[
-d^2(x,\mu)=(x-\mu)^T\Sigma^{-1}(x-\mu).
-\]
+**Open research:** parameter symmetries, observational equivalence, identifiability from finite observations, reconstruction error, conditioning, sensitivity to noise and comparison with conventional inverse methods.
 
-The corresponding unnormalized Gaussian kernel is
+**Reported but not independently reproduced:** a separate private project record describes a seeded float64 sanity diagnostic over 5,000 synthetic cases for a proposed, non-ratified global-profile candidate. Its diagnostic script and raw outputs are not included in this public repository. It is not a reconstruction-accuracy benchmark, a proof, a performance advantage or cryptographic evidence. See [`docs/CLAIM_EVIDENCE_MATRIX.md`](docs/CLAIM_EVIDENCE_MATRIX.md).
 
-\[
-K(x)=\exp\left(-\frac{1}{2}d^2(x,\mu)\right).
-\]
+**Not claimed:** a general identifiability theorem, sample-complexity bound, superior reconstruction method, real-world application improvement, ADAS capability, secure entropy source, cryptographic key-generation method or cryptographic security.
 
-The normalized trivariate Gaussian density is
+## Supporting synthetic demonstrations
 
-\[
-p(x)=\frac{1}{(2\pi)^{3/2}\sqrt{\det\Sigma}}
-\exp\left(-\frac{1}{2}d^2(x,\mu)\right).
-\]
+The repository also retains three seeded demonstrations using established methods:
 
-The normalized density and unnormalized kernel are different quantities and must not be interchanged. The implementation and assumptions are described in [`docs/MATHEMATICS.md`](docs/MATHEMATICS.md) and [`docs/TECHNICAL_REFERENCE.md`](docs/TECHNICAL_REFERENCE.md).
+- **GSA-01 — anomaly scoring:** standardized Euclidean versus Mahalanobis scoring.
+- **GSA-02 — sensor fusion:** inverse-variance fusion under independent, unbiased scalar-error assumptions, including a biased-sensor scenario.
+- **GSA-03 — spatial estimation:** nearest-neighbour, inverse-distance and Gaussian-kernel smoothing.
 
-Other implemented methods include:
-
-- **Inverse-variance fusion:** assumes independent, unbiased scalar measurements with known, strictly positive variances. Bias or correlated errors require a different model.
-- **Gaussian-kernel spatial estimation:** a Nadaraya–Watson-style kernel smoother. It is not Gaussian-process regression or kriging and does not provide calibrated predictive uncertainty.
-
-These are established methods, not claims of original mathematical discovery.
-
-## Experiments
-
-All three experiment scripts generate synthetic data at runtime and use fixed random seeds for repeatability.
-
-### GSA-01 — Anomaly scoring
-
-Compares standardized Euclidean scores with covariance-aware Mahalanobis scores on a seeded synthetic three-dimensional dataset. It reports precision and recall for the highest-scoring fraction.
-
-### GSA-02 — Sensor fusion
-
-Compares unweighted averaging and inverse-variance weighting for synthetic sensors with different error variances. It includes an intentionally biased-sensor scenario to demonstrate why the assumptions behind inverse-variance fusion matter.
-
-### GSA-03 — Spatial estimation
-
-Compares nearest-neighbour, inverse-distance weighting, and a Gaussian-kernel smoother on a synthetic two-dimensional field. The current script uses a fixed bandwidth; it does not independently optimize that bandwidth.
-
-**Interpretation:** these scripts are demonstrations of experimental infrastructure. A single seeded synthetic run does not establish general superiority. The research charter calls for multiple conditions and seeds, explicit evaluation rules, held-out data, uncertainty analysis, and independent review.
-
-A previously recorded synthetic run found that the fixed-bandwidth Gaussian smoother did not outperform nearest-neighbour estimation in that run. This negative result must remain visible; it should not be generalized beyond the tested setup.
+These are supplementary demonstrations, not validation of the finite-plane reconstruction research. The recorded GSA-03 result found that the fixed-bandwidth Gaussian smoother did not outperform nearest-neighbour in that particular synthetic run. Preserve this negative result and do not generalize it.
 
 ## Installation
 
-Use Python 3 and install the dependencies from the repository root:
+From the repository root:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-The requirements file specifies NumPy and Matplotlib. The experiment scripts use NumPy; Matplotlib is used by visualization examples.
+## Run the finite-plane example
 
-## Run the experiments
+```bash
+python examples/finite_plane_sample.py
+```
 
-Run commands from the repository root:
+The example opens a visualization of synthetic 3D Gaussian density values sampled at finite plane-cell centres. It is a forward-model illustration, not a reconstruction experiment.
+
+## Run the supplementary demonstrations
 
 ```bash
 python -m experiments.gsa_01_anomaly_detection.run
@@ -102,60 +79,36 @@ python -m experiments.gsa_02_sensor_fusion.run
 python -m experiments.gsa_03_spatial_estimation.run
 ```
 
-Each script prints its synthetic setup and numerical comparison. The fixed seeds make the demonstrations repeatable under compatible software environments; they are not a source of cryptographic entropy.
-
 ## Run the tests
-
-From the repository root:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-The tests cover selected implementation properties. A passing test suite does not establish scientific novelty, broad numerical superiority, real-world suitability, or security. Record the Python and dependency versions alongside any reported result.
+Tests cover selected implementation properties only. A passing test suite does not establish mathematical novelty, parameter identifiability, reconstruction performance, field suitability or security.
 
-## Reproducibility and reporting
+## Research plan and evidence standards
 
-When adding an experiment or reporting a result:
+The next research phase should define the observation model and parameter domain, derive the forward map, characterize symmetries and observational equivalence, and design matched comparisons against conventional estimation methods. The planned experiments and required metrics are recorded in [`docs/EXPERIMENT_PLAN.md`](docs/EXPERIMENT_PLAN.md).
 
-1. State the research question and hypothesis before evaluating outcomes.
-2. Record the data-generating process or dataset source, parameters, units, random seed, and software versions.
-3. Define baselines and evaluation metrics before selecting a result.
-4. Use multiple independent trials and held-out evaluation where appropriate.
-5. Report uncertainty, sensitivity, failure cases, and negative results.
-6. Preserve raw outputs and link them to the exact code revision.
-7. Distinguish exploratory synthetic demonstrations from independently replicated findings.
+Every public research claim should be traceable through [`docs/CLAIM_EVIDENCE_MATRIX.md`](docs/CLAIM_EVIDENCE_MATRIX.md) to a derivation, implementation, test, experiment protocol, raw output and verification status. Proposed work must remain labelled proposed until executed.
 
-Do not describe a plot or a single numerical comparison as proof of a general claim.
+## Repository map
 
-## Limitations and current research status
+- `gsa/` — Gaussian, geometry and estimation code.
+- `examples/` — illustrative Gaussian and finite-plane examples.
+- `experiments/` — supplementary synthetic demonstrations.
+- `tests/` — selected software tests.
+- `docs/` — research overview, mathematical model, limitations, experiment plan, evidence matrix, provenance and technical reference.
+- `research/` — append-only activity and findings logs and research templates.
+- `SHA256_MANIFEST.json` — SHA-256 integrity inventory for tracked files other than itself.
 
-- The initial experiments use synthetic data; no real-world dataset validation is established by these demonstrations.
-- The Gaussian and estimation formulas are established statistical methods.
-- The fixed-bandwidth spatial smoother has not been shown to outperform the baselines generally.
-- The implementation tests cover selected cases, not every numerical edge case or application domain.
-- The current `Gaussian3D` dataclass uses NumPy arrays; although the dataclass is frozen, its contained arrays are mutable. Callers should not mutate its stored mean or covariance arrays.
-- Individual student contributions have **not yet been independently verified**.
-- Candidate license texts and licensing guidance are present, but the repository documentation states that no operative project license has been applied. Do not assume that the code is available under a particular open-source license until the repository owner resolves this.
+## Provenance, contributions and licensing
 
-See [`docs/RESEARCH_CHARTER.md`](docs/RESEARCH_CHARTER.md), [`docs/PROVENANCE.md`](docs/PROVENANCE.md), and [`docs/LICENSE_SELECTION.md`](docs/LICENSE_SELECTION.md) for the detailed scope, provenance, and licensing status.
+The provenance record identifies AI assistance in preparation of the mathematical implementation, experiment scripts, documentation and packaging. Rehan's individual contributions remain **not independently verified**. The repository owner should ensure the contribution statement is completed truthfully by Rehan, in his own words, with supporting source history and demonstrated understanding.
 
-## Provenance and contributions
+No operative project licence is currently declared. Candidate licence texts do not themselves grant permission. Confirm ownership and rights before reuse or redistribution.
 
-The repository records that AI assistance was used in preparing the mathematical implementation, experiment scripts, documentation, and packaging. Rehan's individual contributions remain **not yet verified**. The repository owner should document which work Rehan personally designed, wrote, tested, understood, or revised, along with collaborators, mentor input, source material, and AI assistance.
+## Scope separation and disclaimer
 
-The presence of code in this repository must not be treated by itself as evidence of an independent research discovery.
-
-## Research records and integrity
-
-The `research/ACTIVITY_LOG.md` and `research/FINDINGS_LOG.md` files preserve project activity and findings, including limitations and superseded observations. New records should be appended without silently rewriting historical entries.
-
-`SHA256_MANIFEST.json` records SHA-256 digests for tracked files other than the manifest itself. After changing a tracked file, regenerate and verify the manifest against the exact repository tree.
-
-## Licensing
-
-**No operative project license is currently declared in the repository documentation.** Candidate license texts are not, by themselves, a grant of permission. Check [`docs/LICENSE_SELECTION.md`](docs/LICENSE_SELECTION.md) and obtain the repository owner's licensing decision before reusing or redistributing the project.
-
-## Disclaimer
-
-This repository is a research and educational working package. It is not a certified safety-critical system, medical or engineering decision system, validated ADAS component, cryptographic key-generation system, or production security library. No such application suitability or security property is established by the code or experiments currently included.
+This public repository is a mathematical and computational research package. It is not a completed cryptographic construction, secure key-generation system, validated ADAS component, certified safety-critical system, medical decision system or production security library. Private USGF/GGC specifications and cryptographic material are maintained separately and are not reproduced or validated by this public package.
