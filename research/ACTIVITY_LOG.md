@@ -27,3 +27,32 @@ Do not backfill hours, dates, authorship, decisions, experiments, or findings wi
 | 2026-12-08 | AI-assisted read-only GitHub re-verification | Re-read the live GSA repository after the previous checkpoint and checked branch search, recent commits, PR search, key files, and commit status. | Repository `rehanakbarali/Gaussian-Spatial-Analytics`; `main` HEAD `da26e337c6c36a09faadaa5ca013f64ee949a266` (commit timestamp `2026-12-07T19:36:42Z`); `PACKAGE_VERSION.txt`; `README.md`; `research/ACTIVITY_LOG.md`; `research/FINDINGS_LOG.md`; `docs/PROVENANCE.md`; `gsa/geometry.py`; `tests/test_geometry.py`; `docs/TECHNICAL_REFERENCE.md`; `examples/finite_plane_sample.py`; `LICENSES/README.md`; `docs/LICENSE_SELECTION.md`; `SHA256_MANIFEST.json`. | Confirmed remote package version `2026-12-08.4`; only `main` was returned across branch-search pages; no pull requests were returned by the repository-scoped search; geometry implementation/tests, technical reference, finite-plane example, candidate license guidance, and manifest are present on `main`. Commit combined status returned no status entries. | Read-only review only. No GitHub write, branch creation, commit, or push was performed. No workflow/test rerun was performed against a remote checkout. The 18-test result remains a previously recorded local-package result, not a fresh remote CI result. Full-tree manifest recomputation was not performed. | 
 
 | 2026-12-08 | AI-assisted Git synchronization preparation | Prepared a narrow synchronization patch to correct the activity and findings logs and update their manifest hashes. | `research/ACTIVITY_LOG.md`; `research/FINDINGS_LOG.md`; `SHA256_MANIFEST.json`; base `main` HEAD `da26e337c6c36a09faadaa5ca013f64ee949a266`. | Patch records the current remote geometry presence and supersedes stale remote-state conclusions while preserving them as historical checkpoints. | Patch archive only; it is not a Git commit or push. Apply on a review branch after confirming the base HEAD has not moved; inspect diff and run repository tests before merging. |
+
+
+### Historical append fragments (retained verbatim)
+
+The following two records are historical preparation/audit records. Their original dates, branch scope and statements are preserved. The 12 December-labelled fragment describes the earlier README draft, not the later outreach-aligned README now on main. It is not new verification or a claim that the earlier draft was applied to main. The current audit follows.
+
+## 2026-12-11 — SHA-256 manifest reconciliation on documentation review branch
+
+| Date (UTC) | Investigator / actor | Activity | Evidence | Outcome | Limitations / assistance |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-11 | AI-assisted read-only repository audit | Recomputed SHA-256 for every non-manifest tracked file at `docs/academic-portfolio-review` HEAD `7150eec3acaaf0d25428abba1165663f8a13fbc9`. | Recursive Git tree; `SHA256_MANIFEST.json`; exact-ref file contents; `docs/MANIFEST_RECONCILIATION_2026-12-11.md`. | Verified 38 existing manifest hashes; added the hash for `APPLY_PATCH_README.md`; removed four stale manifest entries absent from the tracked tree. Replacement manifest covers all 39 non-manifest tracked files. | Read-only audit and proposed patch only. No push or merge performed. No tests or experiments run. Task 2 remains OPEN; Revision 3 remains separate and unadopted. |
+
+
+
+
+## 2026-12-12 — README documentation draft prepared for review
+
+| Date (UTC) | Investigator / actor | Activity | Evidence | Outcome | Limitations / assistance |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-12 | AI-assisted documentation preparation | Prepared a replacement project README using the exact documentation-branch base `ff73162154ca2599fa33b9278248e8e97e545181` and reviewed repository charter, provenance, mathematics, requirements, package interface, and experiment scripts. | `README.md` at base; `docs/RESEARCH_CHARTER.md`; `docs/PROVENANCE.md`; `docs/MATHEMATICS.md`; `docs/TECHNICAL_REFERENCE.md`; `requirements.txt`; `gsa/__init__.py`; three experiment `run.py` files; existing `tests/` paths. | Draft describes the current codebase, installation, experiment and test commands, mathematical scope, negative result, provenance, licensing status, and limitations without claiming novelty, field validation, ADAS suitability, or cryptographic security. Prepared as a separate documentation change; PR #2 is not modified. | Draft only; no repository branch, commit, push, PR, test run, or experiment rerun was performed by this actor. Repository connector has read-only permission. Rehan's understanding and contribution remain subject to independent human confirmation. |
+
+
+## 2026-12-11 — Outreach-alignment integrity audit (documents labelled 2026-12-12)
+
+- AI-assisted audit at the repository owner's request. Exact main baseline: `cf0a1fbfb03c25627c396514905e9147c7b42302`. The public README, research charter and five supporting research documents are present and lead with the finite-plane Gaussian-geometric programme; no scope change was made in this correction.
+- Appended both historical fragments to the canonical activity log and the corresponding findings fragments to the canonical findings log; the existing bytes and all standalone records remain intact. Earlier PR #1, #2 and #3 retain their separate review histories; none is merged or rewritten by this work.
+- Recomputed SHA-256 of all 49 non-manifest tracked blobs from exact-ref raw bytes and checked each Git blob identifier and size. Prior inventory: 39 entries; 12 missing, 2 stale, 2 existing-path hash mismatches (README and charter). Rebuilt inventory covers all 49 payloads, with newly calculated digests for the two appended logs. No files deleted and no code, tests, README, charter or supporting documents rewritten.
+- Fresh local unit execution against the exact source/test blob identities: Python 3.13.5, NumPy 2.3.5, Matplotlib 3.10.8; 18 passed, 0 failed, 0 skipped, 0.011 s. Direct GitHub access from the terminal failed DNS resolution; used hash-checked local snapshots, not a clean remote clone. No new reconstruction experiment or CI success is claimed. No applicable tracked GitHub Actions workflow at the pinned tree; commit status list empty.
+- Intended corrective branch: `docs/outreach-integrity-review`. Task 2 remains OPEN, Revision 3 unadopted, D-01–D-08 approved. Outreach remains blocked pending mathematical documentation clarification, independent review, and owner clearance. No merge authorized.

@@ -90,3 +90,42 @@ This was a read-only review of repository metadata, branch/PR search results, th
 ### Synchronization action
 
 The accompanying Git synchronization patch updates only `research/ACTIVITY_LOG.md`, `research/FINDINGS_LOG.md`, and the corresponding two SHA-256 entries in `SHA256_MANIFEST.json`. It preserves the earlier repository observation as historical context and adds the latest verified state. Apply it on a review branch based on `da26e337c6c36a09faadaa5ca013f64ee949a266`; do not overwrite `main` directly. Recheck the base HEAD, inspect the resulting diff, and run the complete test suite before merging.
+
+
+### Historical append fragments (retained verbatim)
+
+The following two records are historical preparation/audit records. Their original dates, branch scope and statements are preserved. The 12 December-labelled fragment describes the earlier README draft, not the later outreach-aligned README now on main. It is not new verification or a claim that the earlier draft was applied to main. The current audit follows.
+
+## SHA-256 manifest reconciliation — documentation branch — 2026-12-11
+
+At documentation branch HEAD `7150eec3acaaf0d25428abba1165663f8a13fbc9`, the recursive Git tree contained 40 blobs including the manifest. The replacement manifest covers the remaining 39 files.
+
+- 38 existing manifest entries were independently recomputed and matched.
+- `APPLY_PATCH_README.md` was present in the tree but absent from the manifest; its SHA-256 was added.
+- Four manifest entries were stale because their paths were absent from the tree: `.gitignore`, both `docs/questionnaires/GSA_Consolidated_Questionnaire_Bank` files (DOCX and PDF), and `research/PRE_PUSH_REVIEW.md`.
+- No hash mismatch was found among the 38 existing paths.
+- The manifest itself is excluded from its own inventory.
+
+This is file-integrity verification only. It does not establish test success, mathematical validity, scientific reproducibility, Task 2 completion, or Revision 3 adoption. Task 2 remains OPEN. Revision 3 remains a separate candidate. No source code, derivations, negative findings, or contribution records were changed.
+
+
+
+
+## 2026-12-12 — README draft scope and verification boundary
+
+- The README at the exact PR #2 head `ff73162154ca2599fa33b9278248e8e97e545181` contains only the project heading; this draft is intended as a separate documentation update.
+- The draft's three research questions follow `docs/RESEARCH_CHARTER.md`. Its formula descriptions follow `docs/MATHEMATICS.md` and `docs/TECHNICAL_REFERENCE.md`; its provenance statements follow `docs/PROVENANCE.md`.
+- The experiment descriptions and module invocation commands were checked against the three current experiment scripts. The installation command follows `requirements.txt`; the test command follows the existing unittest layout.
+- The draft retains the recorded negative spatial-estimation result and limits it to the previously recorded synthetic run. It does not claim general superiority, scientific novelty, independent replication, ADAS validation, or cryptographic security.
+- The repository's current documentation states that no operative project license has been applied and that Rehan's individual contributions are not yet verified. The draft preserves both qualifications.
+- This is a content-to-source review, not a fresh test or experiment execution. The README has not yet been committed. The manifest must be regenerated from the final branch index after README and log updates are staged; no manifest hash is asserted by this finding.
+
+
+## 2026-12-11 — Current-main outreach integrity findings (documents labelled 2026-12-12)
+
+- Pinned baseline: `cf0a1fbfb03c25627c396514905e9147c7b42302`. README and charter lead with finite-plane observations, distinguish forward evaluation from identifiability and inverse recovery, and preserve the supplementary synthetic experiments. Five supporting research documents are present. Reported private 5,000-case diagnostic is not independently reproduced, and reconstruction/industrial/cryptographic performance is not established.
+- Manifest audit: 50 tracked blobs including the manifest; 49 payloads. Previous manifest had 39 entries, 12 missing, 2 stale and 2 mismatched digests. Missing paths: `APPLY_INSTRUCTIONS.md`, `PREPARATION_REPORT.md`, `docs/CLAIM_EVIDENCE_MATRIX.md`, `docs/EXPERIMENT_PLAN.md`, `docs/GEOMETRIC_MODEL.md`, `docs/IDENTIFIABILITY_AND_LIMITATIONS.md`, `docs/MANIFEST_RECONCILIATION_2026-12-11.md`, `docs/RESEARCH_OVERVIEW.md`, `research/ACTIVITY_LOG_APPEND_2026-12-11.md`, `research/ACTIVITY_LOG_APPEND_2026-12-12.md`, `research/FINDINGS_LOG_APPEND_2026-12-11.md`, `research/FINDINGS_LOG_APPEND_2026-12-12.md`. Stale paths: `docs/PUBLIC_REPOSITORY_REVIEW_2026-12-10.md`, `research/UPLOAD_NOTE_2026-12-10.md`. Mismatches: README.md and docs/RESEARCH_CHARTER.md. Actual README SHA-256: `37816e3cb2678051c6533d8dcebb07666b8998828338558115f3b1e0be31b1b3`. The old README digest was `d17812eb083f9939e51935de4c3e50a421adff3d752a0309cbdfd3f545d71285`. The replacement manifest is constructed from the exact complete tree and the final appended log bytes.
+- Fresh existing suite: `python -m unittest discover -s tests -v`, Python 3.13.5, NumPy 2.3.5, Matplotlib 3.10.8, 18/18 passed in 0.011 s. Four source modules, both test files, and requirements matched pinned Git blob IDs before execution; DNS blocked direct clone. No full checkout, fresh dependency install, CI run or independent human validation claimed.
+- New documentation issue GSA-DOC-01: in `docs/GEOMETRIC_MODEL.md` section 2, the displayed cross-product normal has its first two coordinates interchanged. From the stated basis, the cross product is (sin(theta) cos(phi), sin(theta) sin(phi), -cos(theta)). For theta=pi/2 and phi=0 the code/stated basis gives (1,0,0), while the printed formula gives (0,1,0), parallel to e_u rather than perpendicular. The current source computes the cross product correctly; the documentation expression is erroneous. Do not treat the printed formula as verified. A narrow erratum is recommended, pending approval; this correction does not modify the model document.
+- New documentation issue GSA-DOC-02: exact observational equality defines an equivalence relation, but a fixed positive pairwise distance tolerance need not be transitive. The tolerance wording in `docs/IDENTIFIABILITY_AND_LIMITATIONS.md` should distinguish approximate indistinguishability from an exact equivalence relation. For scalar outputs 0, 0.75 epsilon, 1.5 epsilon, adjacent pairs are within epsilon but the endpoints are not. No new parameter convention adopted.
+- Existing public implementation still has the earlier angle domain, not the amended approved D-02 contract. Task 2 OPEN; D-01–D-08 remain approved, Revision 3 unadopted. No private documents recovered, no outreach clearance or independent human sign-off. Research scope, code, tests and all existing supporting documents remain unchanged. No merge authorized.
