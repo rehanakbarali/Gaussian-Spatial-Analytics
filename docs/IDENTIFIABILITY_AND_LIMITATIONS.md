@@ -28,9 +28,15 @@ Two parameter vectors are observationally equivalent under design \(D\) if
 F(\theta_1;D)=F(\theta_2;D)
 \]
 
-(or are within a separately declared tolerance in a noisy/numerical setting).
+For a fixed deterministic forward operator and observation design, exact equality defines an equivalence relation: it is reflexive, symmetric and transitive. Its classes depend on the specified parameter domain, forward model, observation geometry and amplitude treatment.
 
-The equivalence relation depends on the exact forward model, parameter domain, observation geometry, amplitude treatment and noise model. It must be derived rather than assumed.
+In a numerical or noisy setting, approximate indistinguishability may instead be defined separately using a specified observation-space distance and a nonnegative tolerance. For example, with a metric \(d\) and tolerance \(\epsilon>0\),
+
+\[
+d(F(\theta_1;D),F(\theta_2;D))\leq\epsilon.
+\]
+
+This compatibility relation is generally not transitive: two successive distances at most \(\epsilon\) imply an endpoint distance at most \(2\epsilon\), not necessarily at most \(\epsilon\). It must not automatically be treated as an equivalence relation or used to define disjoint equivalence classes. Statistical distinguishability additionally requires a specified noise/observation model. No distance, tolerance or grouping policy is adopted here.
 
 ## Open questions
 
