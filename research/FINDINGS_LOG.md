@@ -90,3 +90,26 @@ This was a read-only review of repository metadata, branch/PR search results, th
 ### Synchronization action
 
 The accompanying Git synchronization patch updates only `research/ACTIVITY_LOG.md`, `research/FINDINGS_LOG.md`, and the corresponding two SHA-256 entries in `SHA256_MANIFEST.json`. It preserves the earlier repository observation as historical context and adds the latest verified state. Apply it on a review branch based on `da26e337c6c36a09faadaa5ca013f64ee949a266`; do not overwrite `main` directly. Recheck the base HEAD, inspect the resulting diff, and run the complete test suite before merging.
+
+## SHA-256 manifest reconciliation — documentation branch — 2026-12-11
+
+At documentation branch HEAD `7150eec3acaaf0d25428abba1165663f8a13fbc9`, the recursive Git tree contained 40 blobs including the manifest. The replacement manifest covers the remaining 39 files.
+
+- 38 existing manifest entries were independently recomputed and matched.
+- `APPLY_PATCH_README.md` was present in the tree but absent from the manifest; its SHA-256 was added.
+- Four manifest entries were stale because their paths were absent from the tree: `.gitignore`, both `docs/questionnaires/GSA_Consolidated_Questionnaire_Bank` files (DOCX and PDF), and `research/PRE_PUSH_REVIEW.md`.
+- No hash mismatch was found among the 38 existing paths.
+- The manifest itself is excluded from its own inventory.
+
+This is file-integrity verification only. It does not establish test success, mathematical validity, scientific reproducibility, Task 2 completion, or Revision 3 adoption. Task 2 remains OPEN. Revision 3 remains a separate candidate. No source code, derivations, negative findings, or contribution records were changed.
+
+Historical scope: the preceding reconciliation entry describes the earlier documentation review branch at 7150eec3acaaf0d25428abba1165663f8a13fbc9, not the current main tree. The subsequent reconciliation package was committed directly to main. The historical fragment is retained verbatim; its earlier 39-file manifest result is superseded for the current baseline by the corrective audit below.
+
+## 2026-12-11 — Corrective reconciliation against current main
+
+- Exact base: `73df35b997616a26988f448dc1c369d1886815c6`. Previous documentation branch: `7150eec3acaaf0d25428abba1165663f8a13fbc9`; branches are four commits ahead and four behind one another.
+- Recursive tree: 42 tracked blobs, including the manifest. Existing manifest: 39 entries; 37 refer to existing files, of which 36 match and the README hash does not. Four tracked non-manifest paths are missing: `APPLY_INSTRUCTIONS.md`, `docs/MANIFEST_RECONCILIATION_2026-12-11.md`, `research/ACTIVITY_LOG_APPEND_2026-12-11.md`, and `research/FINDINGS_LOG_APPEND_2026-12-11.md`.
+- Absent-path entries `docs/PUBLIC_REPOSITORY_REVIEW_2026-12-10.md` and `research/UPLOAD_NOTE_2026-12-10.md` are removed from this manifest only. The old README is intentionally preserved, and its correct digest is recorded. All 42 original tracked blobs were fetched from the exact base, decoded as bytes, and checked against the Git blob SHA-1 and size; all 41 non-manifest SHA-256 digests were recomputed.
+- The corrective manifest covers all 41 non-manifest tracked paths, with new hashes for the two appended canonical logs. Existing fragments and earlier reconciliation report remain as historical records. No file is deleted; no source or test file changes.
+- Fresh test execution: `python -m unittest discover -s tests -v`, Python 3.13.5, NumPy 2.3.5; 18 tests passed, 0 failed, in 0.021 s. Direct Git clone was unavailable. All four imported gsa modules and both test files were reconstructed locally from exact-ref GitHub content and independently SHA-256 matched before execution. This is a fresh execution of the existing baseline suite, not a full clean-checkout run, a CI run, an experiment rerun, or Revision 3 validation.
+- Task 2 remains OPEN. D-01–D-08 remain approved. Revision 3 remains separate and unadopted. Manifest consistency and these tests do not establish scientific novelty, numerical correctness beyond tested cases, cryptographic security, or independent human review. No merge is authorized.
