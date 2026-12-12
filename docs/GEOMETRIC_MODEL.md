@@ -31,7 +31,7 @@ e_u=(-\sin\phi,\cos\phi,0),
 e_v=(\cos\theta\cos\phi,\cos\theta\sin\phi,\sin\theta),
 \]
 \[
-n=e_u\times e_v=(\sin\theta\sin\phi,\sin\theta\cos\phi,-\cos\theta).
+n=e_u\times e_v=(\sin\theta\cos\phi,\sin\theta\sin\phi,-\cos\theta).
 \]
 
 The basis \((e_u,e_v,n)\) is right-handed and orthonormal under the implementation's convention. At \(\theta=0\), the normal points toward negative \(z\). Do not silently replace this convention with another spherical-angle convention.
