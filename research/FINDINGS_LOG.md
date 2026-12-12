@@ -137,3 +137,28 @@ This is file-integrity verification only. It does not establish test success, ma
 - GSA-DOC-02: exact equality of observations under fixed deterministic F and D remains the equivalence relation; a positive metric tolerance defines compatibility, not necessarily a transitive relation. The tests use scalar values 0, 0.75, 1.5 with tolerance 1, and the actual forward sampler with amplitudes 1, 1.75, 2.5 and tolerance equal to the unit-amplitude observation. Both adjacent comparisons satisfy the threshold and the endpoint comparison violates it. These are counterexamples, not a prescribed metric/tolerance policy, proof of identifiability or inverse-reconstruction benchmark.
 - Fresh execution of the existing and added unit tests: 22/22 passed (18 existing, four added), 0 failed, 0 skipped, 0.019 s. Verified source/test inputs against PR #4 Git blob IDs; new test SHA-256 61c77a6f48cb12d089392d2af443c978cfc8f83e3766f0901396e0eb8f1d04ba. Local snapshot only; no fresh dependency installation, full remote checkout, CI, document-rendering verification or independent human approval. Tests verify mathematical witnesses and source behavior, not arbitrary future Markdown edits.
 - Both findings are correction candidates pending independent review, not closed. The existing mathematical model, all approved decisions and historical findings remain intact. Task 2 OPEN; Revision 3 unadopted; outreach on hold pending mathematical and recipient-specific reviews. No merge authorized.
+
+
+The following supplied preparation record is retained verbatim as historical evidence. Its permission and verification limitations describe the preparation session, not the subsequent application checkpoint.
+
+
+## 2026-12-12 — Public repository remediation findings
+
+- **Baseline:** latest observed `main` commit is `d1f4ca5ef392df0f8214c84ec1acd66e605af2a1`. Repository search returned six branches and no open pull requests.
+- **Permissions:** connected GitHub repository metadata reports `pull=true` and `push=false`. No remote write was possible through this integration.
+- **Scientific scope:** the public README and research charter describe finite-planar-observation Gaussian-geometric research. The forward sampler is implemented; inverse reconstruction and identifiability are not established.
+- **Documentation issue:** the README repeatedly refers to cryptographic key generation, cryptographic security, private USGF/GGC and a private diagnostic. These references are unnecessary to explain the public scientific package and should be removed from the public-facing README. No private research details should be copied into public documentation.
+- **Provenance issue:** `docs/PROVENANCE.md` contains third-person instructions directed at the repository owner. Replace these with neutral factual disclosure; do not invent or certify individual contributions.
+- **Limitations issue:** no `docs/LIMITATIONS.md` exists at the inspected main revision. A proposed page was prepared to consolidate scientific and application evidence boundaries.
+- **Licensing:** no operative root licence was found. Candidate Apache-2.0 and CC BY 4.0 materials remain unapproved. Do not apply a licence until ownership and contributor permissions are confirmed.
+- **Root artefacts:** `APPLY_INSTRUCTIONS.md`, `APPLY_PATCH_README.md` and `PREPARATION_REPORT.md` are tracked at the inspected revision. Their archival/removal disposition requires complete tree review and human approval; no deletion is proposed in this patch.
+- **Verification limitation:** the connector did not provide push permission or a complete tracked-tree export. No tests were rerun. The manifest was not regenerated because its complete input tree was unavailable.
+- **Disposition:** documentation patch prepared locally only; not committed, pushed, merged or deployed.
+
+
+## 2026-12-12 — Remediation application verification record
+
+- Pinned baseline: d1f4ca5ef392df0f8214c84ec1acd66e605af2a1. Current authenticated connector permits writes; earlier permission denial was a preparation-session limitation. The previous PR #4 and #5 merges were observed, not performed or approved by this application.
+- The supplied README, limitations and provenance payloads are byte-identical to the patch. Scientific evidence boundaries, the negative GSA-03 result, unresolved contribution attribution and licensing restrictions are retained. Existing research equations, approved decisions and all software/experiment files remain unchanged.
+- All 50 baseline payload digests were recomputed from exact Git bytes during preflight and matched the baseline manifest. Updated inventory: 51 payloads (one new document, four modified payloads); manifest itself excluded. Both canonical log prefixes and supplied historical fragments preserved. Fresh preflight suite: 22/22 passed in 0.029 s; no complete remote checkout, actual git diff --check or CI execution. No new scientific experiment or independent human validation claimed.
+- The public scope is standalone Gaussian mathematics and scientific computing. Task 2 remains OPEN; Revision 3 remains unadopted; outreach on hold. This review branch does not constitute merge or publication approval.
