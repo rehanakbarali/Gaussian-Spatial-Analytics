@@ -11,7 +11,9 @@ def _validate_covariance(covariance: np.ndarray, dimensions: int) -> np.ndarray:
     matrix = np.asarray(covariance, dtype=float)
     if matrix.shape != (dimensions, dimensions):
         raise ValueError(f"covariance must have shape ({dimensions}, {dimensions})")
-    if not np.all(np.isfinite(matrix)) or not np.allclose(matrix, matrix.T, atol=1e-12):
+    if not np.all(np.isfinite(matrix)) or not np.allclose(
+        matrix, matrix.T, rtol=0.0, atol=1e-12
+    ):
         raise ValueError("covariance must be finite and symmetric")
     try:
         np.linalg.cholesky(matrix)
