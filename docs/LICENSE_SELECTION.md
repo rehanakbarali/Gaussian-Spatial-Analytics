@@ -33,5 +33,22 @@ third-party licenses, confirm the questionnaire source-textbook permissions,
 and approve the exact scope. Only then add the operative license file(s),
 copyright notices, and per-file or directory scope statements.
 
-**No license has been selected or applied in this release.** This is a
+**No operative license has been applied in this release.** This is a
 decision record, not legal advice.
+
+## Requested allocation — 2026-12-16
+
+**Requested by: REHAN AKBARALI** (repository account `rehanakbarali`).
+
+The requested allocation, recorded for review before any operative grant, is:
+
+| Material | Intended license, subject to rights clearance |
+|---|---|
+| Eligible original public GSA software and library | Apache License 2.0 |
+| Eligible original experiment scripts, tests, tools and examples | Apache License 2.0 |
+| Eligible original public documentation, diagrams and research writing | Creative Commons Attribution 4.0 International (CC BY 4.0) |
+| Private research, unpublished material and third-party content without separate clearance | Excluded; retain existing rights and applicable third-party terms |
+
+This records the requested license split, not an operative license grant. Repository control does not establish ownership of every contribution. The copyright-holder, contributor-permission and third-party clearance requirements above remain open; no copyright ownership declaration is made. Do not redistribute textbook-derived material beyond confirmed permissions. The public GSA scope excludes private GGC/USGF work. The separately approved local research packages and unpublished manuscripts are not included in this change or licensed by this record.
+
+The existing standard Apache text and official CC BY legal-code reference remain candidate materials. The decision to issue an operative grant, including the exact file scope and copyright notices, requires the relevant rights confirmations. No source, scientific claim, research history or existing license text is modified by this record.
