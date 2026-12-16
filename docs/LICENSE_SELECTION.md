@@ -1,4 +1,14 @@
-# License selection — candidate texts packaged; approval pending
+# GSA license selection and scope record
+
+## Current decision — 2026-12-16
+
+The repository owner explicitly requested that the previously recorded license split be applied on `main` under REHAN AKBARALI. The scoped grant is in [LICENSE.md](../LICENSE.md): Apache License 2.0 for eligible original code contributions and CC BY 4.0 for eligible original public documentation contributions, limited to rights Rehan Akbarali holds or has authority to grant. Private research, historical research logs, unpublished material and uncleared third-party rights are excluded. The standard Apache text is retained unchanged and the official CC BY legal code is referenced.
+
+This does not certify individual copyright ownership, contributor consent, rights clearance for any whole file, or a blanket project-wide license. The prior approval checklist remains applicable to any broader grant. The user's authorization to publish the limited notice is not evidence of permissions from other rights holders. No source equations, scientific results or existing research history are changed by the licensing integration.
+
+## Historical selection record — prior to scoped grant
+
+### License selection — candidate texts packaged; approval pending
 
 ## Current status
 

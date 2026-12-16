@@ -1,4 +1,15 @@
-# Candidate license texts — NOT APPLIED
+# GSA license materials
+
+The owner-directed, limited grant is described in [LICENSE.md](../LICENSE.md). The applicable standard license for eligible original code contributions is Apache-2.0; for eligible original public documentation contributions it is CC BY 4.0. The grant extends only to rights Rehan Akbarali holds or is authorized to grant.
+
+- [Apache-2.0.txt](Apache-2.0.txt) — full Apache License 2.0 text, preserved unchanged.
+- [CC-BY-4.0.md](CC-BY-4.0.md) — official CC BY 4.0 legal-code reference and attribution notice.
+
+This is not a declaration that every file has been cleared. The earlier approval checklist below remains outstanding for broader project-wide clearance. Historical records describing candidate-only status predate the owner-directed scoped grant.
+
+## Historical candidate-license record (before 2026-12-16 scoped grant)
+
+### Candidate license texts — NOT APPLIED
 
 This directory contains license materials for rights-holder review only.
 

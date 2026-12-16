@@ -103,7 +103,7 @@ Every public research claim should be traceable through [`docs/CLAIM_EVIDENCE_MA
 
 AI assistance was used in preparing parts of the mathematical implementation, experiment scripts, documentation and packaging. The available repository records do not independently establish the exact individual contribution of each person. Contribution statements should be based on verifiable work history and confirmed by the people named.
 
-No operative project licence is currently declared. Candidate licence texts do not themselves grant permission. Copyright ownership and contributor permissions must be confirmed before reuse or redistribution.
+**Licensing:** Rehan Akbarali's eligible original software contributions are offered under Apache License 2.0, and eligible original public documentation contributions under CC BY 4.0, only to the extent he holds or is authorized to grant the relevant rights. See the [scope of grant](LICENSE.md), [Apache-2.0 text](LICENSES/Apache-2.0.txt), and [CC BY 4.0 legal code reference](LICENSES/CC-BY-4.0.md). This is not a blanket license for all repository materials; the contribution and third-party clearance audit remains incomplete.
 
 ## Scope
 

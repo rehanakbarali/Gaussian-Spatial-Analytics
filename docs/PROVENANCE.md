@@ -18,4 +18,4 @@ The correctness tests cover selected implementation properties. The experiment s
 
 ## Licensing
 
-No operative project licence is currently declared. See `LICENSES/README.md` and `docs/LICENSE_SELECTION.md`. Candidate licence texts do not themselves grant permission.
+On 2026-12-16 the repository owner directed publication of a scoped license grant: Apache-2.0 for eligible original code contributions and CC BY 4.0 for eligible original documentation contributions, to the extent Rehan Akbarali has authority to license them. See [`LICENSE.md`](../LICENSE.md), [`LICENSES/README.md`](../LICENSES/README.md) and the [selection history](LICENSE_SELECTION.md). The individual contribution and third-party rights audit remains incomplete. This notice does not assert sole authorship, grant rights belonging to others, or constitute a blanket clearance of repository content.
